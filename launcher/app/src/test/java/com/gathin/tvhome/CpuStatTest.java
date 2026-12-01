@@ -52,7 +52,7 @@ public class CpuStatTest {
     @Test
     public void clampsBusyPercentTo0_100() {
         String line1 = "cpu  1000 0 0 5000 0 0 0 0";
-        String line2 = "cpu  2000 0 0 4000 0 0 0 0";
+        String line2 = "cpu  3000 0 0 4000 0 0 0 0";
         long[] first = MainActivity.parseProcStatLine(line1, -1, -1);
         long[] second = MainActivity.parseProcStatLine(line2, first[0], first[1]);
         assertNotNull(second);
