@@ -6,7 +6,8 @@ A small native home screen for Android TV: **about 572 KB**, plain Java, built f
 No blur, no video, no network permission, no background services. This page has the details the
 README leaves out: settings, languages, remote keys and building it yourself. Every key a theme can
 set is in [`themes/README.md`](../themes/README.md#keys), and the opt-in switches with their
-screenshots are in [`docs/switches.md`](switches.md).
+screenshots are in [`docs/switches.md`](switches.md). The Apple TV 3.7 design and its pending device-validation
+status are in [Apple TV 3.7 implementation notes](apple-tv-interface-3.7.md).
 
 ## Which TVs
 

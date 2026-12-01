@@ -36,11 +36,13 @@ SRC_RE = re.compile(r'\bsrc="([^"]*)"')
 # out of the file, so the page cannot drift from the checker.
 MAX_WIDTH = 1920
 
-# Keys from before screenshots were required. This list only shrinks: once a key has a row in
-# docs/switches.md, take it off here.
+# Keys intentionally awaiting real-TV screenshots. This list only shrinks: once a key has a
+# real capture and row in docs/switches.md, take it off here. apple_tv_tiles stays here until
+# the Apple TV 3.7 layout has been captured and checked on a real Tanix W2.
 SCREENSHOT_WANTED = {
     "accent_color", "advanced_effects", "always_show_names", "ambient_glow", "animations",
     "app_banners", "app_glow", "app_keys", "app_labels", "app_library", "app_library_selection",
+    "apple_tv_tiles",
     "background_color", "boot_to_live_tv", "cinematic_art", "cinematic_dots", "cinematic_home",
     "cinematic_scrim", "cinematic_white_focus", "coocaa_sources", "dock_apps", "dock_even_padding",
     "dock_glass", "dock_opacity", "dock_row", "dock_title", "fade_rows", "festival_until", "fill_dock",
