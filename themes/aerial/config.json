@@ -1,4 +1,5 @@
 {
+  "apple_tv_tiles": true,
   "background_color": "#000000",
   "wallpaper": true,
   "wallpaper_rotation_minutes": 15,
