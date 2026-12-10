@@ -21,6 +21,13 @@ public class WallpaperCaptionsTest {
     }
 
     @Test
+    public void stripsUtf8BomBeforeFirstFilename() {
+        Map<String, String> names = WallpaperCaptions.parse(Arrays.asList(
+                "\uFEFFapple-tv-01.jpg\tDusk peaks"));
+        assertEquals("Dusk peaks", names.get("apple-tv-01.jpg"));
+    }
+
+    @Test
     public void skipsCommentsBlankAndMalformedLines() {
         Map<String, String> names = WallpaperCaptions.parse(Arrays.asList(
                 "# captions for the collection", "", "   ", "no-tab-here.jpg Dusk", "\tno file", "003.jpg\t", null));
