@@ -1,0 +1,15 @@
+# Built-in static scenic wallpapers. Names are used when wallpaper_captions is enabled.
+apple-tv-01-dusk-peaks.jpg	Dusk peaks
+apple-tv-02-golden-coast.jpg	Golden coast
+apple-tv-03-moon-lake.jpg	Moon lake
+apple-tv-04-aurora.jpg	Aurora
+apple-tv-05-dunes.jpg	Dunes
+apple-tv-06-above-the-clouds.jpg	Above the clouds
+apple-tv-07-mirror-lake.jpg	Mirror lake
+apple-tv-08-tea-hills.jpg	Tea hills
+apple-tv-09-alpenglow.jpg	Alpenglow
+apple-tv-10-city-lights.jpg	City lights
+apple-tv-11-balloon-sunrise.jpg	Balloon sunrise
+apple-tv-12-monsoon.jpg	Monsoon
+apple-tv-13-lighthouse-coast.jpg	Lighthouse coast
+apple-tv-14-autumn-valley.jpg	Autumn valley

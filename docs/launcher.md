@@ -2,7 +2,7 @@
 
 [Back to the README](../README.md#the-launcher)
 
-A small native home screen for Android TV: **about 572 KB**, plain Java, built for TVs with 1 GB of RAM.
+A lightweight native home screen for Android TV, plain Java and built for TVs with 1 GB of RAM. This custom Apple TV 3.7 build also bundles 14 static scenic wallpapers; it copies them into the launchers wallpaper folder on first start, without overwriting existing theme images.
 No blur, no video, no network permission, no background services. This page has the details the
 README leaves out: settings, languages, remote keys and building it yourself. Every key a theme can
 set is in [`themes/README.md`](../themes/README.md#keys), and the opt-in switches with their

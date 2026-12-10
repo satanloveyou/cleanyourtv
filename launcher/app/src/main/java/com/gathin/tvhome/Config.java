@@ -451,6 +451,47 @@ final class Config {
         return ctx.getExternalFilesDir(null);
     }
 
+    /**
+     * Copies the bundled static scenery into the normal theme wallpaper folder once.
+     * Existing user/theme files are never overwritten; the launcher continues to use its
+     * existing rotation, caption and on-TV wallpaper-choice machinery.
+     */
+    private static void installBuiltinWallpapers(Context context, File appDir) {
+        File destinationDir = new File(appDir, "wallpapers");
+        String[] names;
+        try {
+            names = context.getAssets().list("builtin-wallpapers");
+        } catch (IOException failure) {
+            Log.w(TAG, "Cannot list bundled wallpapers", failure);
+            return;
+        }
+        if (names == null || names.length == 0) return;
+        if (!destinationDir.isDirectory() && !destinationDir.mkdirs()) {
+            Log.w(TAG, "Cannot create wallpaper folder: " + destinationDir);
+            return;
+        }
+        for (String name : names) {
+            File destination = new File(destinationDir, name);
+            if (destination.isFile() && destination.length() > 0) continue;
+            File temporary = new File(destinationDir, name + ".tmp");
+            try (InputStream input = context.getAssets().open("builtin-wallpapers/" + name);
+                 FileOutputStream output = new FileOutputStream(temporary)) {
+                byte[] buffer = new byte[8192];
+                int count;
+                while ((count = input.read(buffer)) != -1) output.write(buffer, 0, count);
+            } catch (IOException failure) {
+                temporary.delete();
+                Log.w(TAG, "Cannot copy bundled wallpaper " + name, failure);
+                continue;
+            }
+            if (destination.exists()) destination.delete();
+            if (!temporary.renameTo(destination)) {
+                temporary.delete();
+                Log.w(TAG, "Cannot install bundled wallpaper " + name);
+            }
+        }
+    }
+
     static Config load(Context ctx) {
         Resources res = ctx.getResources();
         List<String> dock = new ArrayList<>(Arrays.asList(res.getStringArray(R.array.dock_apps)));
@@ -722,7 +763,9 @@ final class Config {
         // A theme can also switch the wallpaper off while the file is still there.
         boolean wallpaperEnabled = json == null || bool(json, "wallpaper", true);
         if (!wallpaperEnabled) wallpaper = null;
-        int rotationMinutes = json == null ? 0 : integer(json, "wallpaper_rotation_minutes", 0, 0, 1440);
+        if (wallpaperEnabled && dir != null) installBuiltinWallpapers(ctx, dir);
+        // A clean install gets a 30-minute rotation; an existing theme's explicit value is preserved.
+        int rotationMinutes = json == null ? 30 : integer(json, "wallpaper_rotation_minutes", 0, 0, 1440);
         int wallpaperDim = json == null ? 0 : integer(json, "wallpaper_dim", 0, 0, 90);
         int dockOpacity = json == null ? 100 : integer(json, "dock_opacity", 100, 30, 100);
         dockOpacity = chosenDockOpacity(choices.getInt(DOCK_OPACITY_KEY, -1), dockOpacity);
