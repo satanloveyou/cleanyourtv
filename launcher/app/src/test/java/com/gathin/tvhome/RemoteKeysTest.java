@@ -347,4 +347,25 @@ public class RemoteKeysTest {
         assertFalse(RemoteKeys.isChannelKey(170));  // KEYCODE_TV
         assertFalse(RemoteKeys.isChannelKey(24));   // KEYCODE_VOLUME_UP
     }
+
+    @Test public void aHoldRightAfterAReleaseRunsOnce() {
+        Remote remote = new Remote();
+        remote.down("1:190:0", 1000, "hold");
+        remote.holdTimeout();
+        remote.up("1:190:0", 1800, 1000, "tap", "hold");
+        remote.down("1:190:0", 1800, "hold");  // same timestamp as the previous UP
+        remote.holdTimeout();
+        remote.up("1:190:0", 2600, 1800, "tap", "hold");
+        assertEquals(Arrays.asList("hold", "hold"), remote.opened);
+    }
+
+    @Test public void aTapRightAfterAReleaseRunsOnce() {
+        Remote remote = new Remote();
+        remote.down("1:190:0", 1000, "hold");
+        remote.up("1:190:0", 1100, 1000, "tap", "hold");
+        remote.down("1:190:0", 1100, "hold");  // same timestamp as the previous UP
+        remote.up("1:190:0", 1200, 1100, "tap", "hold");
+        assertEquals(Arrays.asList("tap", "tap"), remote.opened);
+    }
+
 }
